@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "四是首个有效的周期，五是首个有效的奇周期。零至三没有产生存在义务。",
+      "clause": "period-range",
+      "conclusion": "每个许可周期都有对应的存在子句。任取一个无见证的许可周期即可推翻全称命题。",
+      "definitions": "qℤ 是一维平移格的周期子群，正整数 q 规定代表块的长度。Lean 使用同值的自然数。",
+      "dependencies": "该对应使用整数正区间和自然数的保序识别，周期的奇偶不影响定义。",
+      "hypotheses": "条件 3 < q 对每个 q 单独生效，给出原文 for q > 3 的范围。",
+      "nonvacuity": "q=4 满足前件并实际检验存在性，故最外层蕴涵对合法周期具有实质要求。",
+      "quantifiers": "全称量化 q 后再选择依赖于 q 的势。整数与自然数在严格大于三的区间具有相同的取值。",
+      "scope_and_credit": "首版第四节第九页猜想二给出统一下界。冻结目标保留全部许可周期。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负整数位置同样有落在完整块内的余数。q=4 时四个代表对应位置一至四。",
+      "clause": "complex-periodic-potential",
+      "conclusion": "取长度 q 的代表块与周期延拓互逆，所以 Fin q → ℂ 给出所需的全部势。",
+      "definitions": "用 (j−1) mod q 取得整数位置的零基代表，便可从 Fin q 上的复向量延拓到整数格。",
+      "dependencies": "依据第一节 Γ 周期性的定义和第二节第三页关于代表块的论述。",
+      "hypotheses": "将任意整数位置平移 q 不改变余数。原文的 qℤ 周期性允许取值重复与较小的最小正周期。",
+      "nonvacuity": "每个许可周期都有坐标，任意复向量给出一个潜在的周期势供其他条件检验。",
+      "quantifiers": "固定周期后存在一个复值函数块，块内每个位置的取值共同决定整个整数格势。",
+      "scope_and_credit": "复值域来自第一节对 V 的定义。论文第二页说明实值势的零势刚性，复值范围是实质条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许有零条目。周期四时，反射和等谱一起迫使四个取值都为零。",
+      "clause": "nonzero",
+      "conclusion": "存在 V i ≠ 0 当且仅当周期延拓异于零势，且该见证与其余合取使用同一个 V。",
+      "definitions": "原文 nonzero 表示非恒零势。完整周期块涵盖所有余数类，因而能检测这一性质。",
+      "dependencies": "代表块与周期延拓的双向对应使函数意义的非零等价于至少一个分量非零。",
+      "hypotheses": "势块按 q 在整数格重复，每个非零格点在代表块中都具有相同取值的索引。",
+      "nonvacuity": "零块满足矩阵谱等式和反射条件，非零见证恰好排除这个平凡解。",
+      "quantifiers": "给定同一个势，存在一个块内位置使该处取值异于零，其余位置的零值仍可出现。",
+      "scope_and_credit": "第四节第九页猜想二明确要求非零势。第二节第三页也单列了零势这个平凡解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "偶周期的格点两两配对。奇周期的中央位置自配对，反射条件允许其取任意复值。",
+      "clause": "reflection",
+      "conclusion": "配对位置的复值严格相等，所得周期块正是原句的回文形式。",
+      "definitions": "由一基位置 u 和 q+1−u 变换到零基后，两个新指标的和为 q−1。",
+      "dependencies": "使用第三页的一基编号和第九页的回文块。第八至九页的反对称特化是另一种配对条件。",
+      "hypotheses": "对于许可的 q，所有块内 i 都满足 0≤i.val<q，故反射伙伴 q−1−i.val 也是合法索引。",
+      "nonvacuity": "q=4 时第一和第四、第二和第三各给一条相等约束，候选块为 (a,b,b,a)。",
+      "quantifiers": "目标检查块内全部索引对。每个 i 都有唯一落在块内的反射伙伴 q−1−i.val。",
+      "scope_and_credit": "对应猜想二的指定反射轴。第九页偶周期构造的中央配对分别印为 1+i 与 1−i。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=4 的相位一矩阵具有四条无向边。每条边的两个方向形成一个行列式中的换位项。",
+      "clause": "phase-one-floquet-matrix",
+      "conclusion": "所得矩阵是相位为一的带势纤维。把 V 替换为常零函数得到同周期自由纤维。",
+      "definitions": "对角元为 V i。两个格点互为模 q 的相邻点时，矩阵的对应非对角元为一。",
+      "dependencies": "第一节最近邻求和给出非对角相互作用。第三页矩阵的两个角在 z=1 时均取一。",
+      "hypotheses": "q≥4 时每个格点的两个近邻互异。模 q 的后继关系包含末尾与开头的两个方向。",
+      "nonvacuity": "候选势改变对角取值，谱条件通过矩阵行列式实质约束块内复数。",
+      "quantifiers": "给定候选势，矩阵按块内任意行 i 与列 j 定义，每个位置都由对角项或循环邻接规则确定。",
+      "scope_and_credit": "矩阵和符号约定来自论文第二节。固定的猜想三模块也采用这一矩阵，其定理研究另一个命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "复矩阵有重根或不可对角化时仍可比较特征多项式。四周期的三次和二次项已足够产生否证。",
+      "clause": "all-phase-isospectrality",
+      "conclusion": "两个整圈项独立于对角势，所以带势与零势的行列式之差与相位无关。相位一判据与所有相位的判据等价。",
+      "definitions": "将矩阵逐元提升到复多项式环后减去 X 倍单位矩阵，取行列式即文中 det(L_V−λI)。",
+      "dependencies": "使用第三页给出的单相位决定性和式 (3) 的排列展开。无须依赖偶周期构造来建立等价。",
+      "hypotheses": "两角分别带 z⁻¹ 和 z。在行列式展开中同时选取两角时相位因子相消，只选取一个角时排列必须绕行整个环。",
+      "nonvacuity": "相位一谱等式要求所有系数一致。四周期即使有两个自由对角取值，这一条件也仅留下零势。",
+      "quantifiers": "按原文遍历单位圆上每个相位。全特征多项式比较等价于按代数重数比较全部根。",
+      "scope_and_credit": "该判据支撑完整猜想二的正反两向验证。原文数值表和猜想三的正式声明不提供本目标的完整证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "95819996373a5f85992ff208f61a153009ba945835ba936f4b274af06dd73973",
+  "repository": "lean4human/L4H-20261211-132711-C957-SymmetricPeriodicPotentialsFloquetIsospectralToZero",
+  "reviewer_operation": "site-review-AlmzyEQ9F3XJdrghUGokSvmqhYiclGtQbHNL68Jg-Sw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 4 版坐标和管理回读一致。冻结 README 的双语题名、双语题面、英文假设、归功和价值与管理详情对应。管理详情 32 处 KaTeX 公式均通过同版渲染，并逐式对应第一至三页的定义及第九页猜想二。第九页两处中央值 1+i 与 1−i 破坏反射。实际循环移位仍保留这对不等值，印出的端点还使矩阵迹变成 −2i，和零势迹不符。2024 年 [15] 的书目和被援引范围可由首版第二、九、十五页核实。该普通引文仅指向起始等谱势，定理正文待直接核读。第五节讨论的第十页表一只报告有限周期计算，其 n=4 栏的四个所谓猜想二点与下述独立计算冲突。对 q=4，反射块为 (a,b,b,a)，按第二节式 (3) 展开，λ³ 系数为 −2(a+b)，λ² 系数为 a²+b²+4ab−4。与零势系数 0、−4 比较得 b=−a 及 −2a²=0，故 a=b=0，完整否定全称目标。这项独立数学推导见于此次审查，现有固定声明是猜想三奇数反对称专化的雅可比正则性否证。第 4 版的原始猜想引文和三条普通背景引文适合其已核实的出处和范围。",
+  "source_digest": "adf5c35a149bd2d79740bcfd98fae090ebf5febb0f37e83f249e8b012d8873e8",
+  "target_id": "proposition"
+}

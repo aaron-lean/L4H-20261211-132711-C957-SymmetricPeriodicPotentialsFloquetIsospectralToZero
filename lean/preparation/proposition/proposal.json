@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q>3$",
+      "id": "period-range",
+      "lean_fragment": "∀ q : ℕ, 3 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complex-valued $q\\mathbb{Z}$-periodic potential $V$",
+      "id": "complex-periodic-potential",
+      "lean_fragment": "∃ V : Fin q → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonzero complex-valued $q\\mathbb{Z}$-periodic potential $V$",
+      "id": "nonzero",
+      "lean_fragment": "(∃ i : Fin q, V i ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $V(j)=V(q+1-j)$ for every $1\\le j\\le q$",
+      "id": "reflection",
+      "lean_fragment": "(∀ i j : Fin q, i.val + j.val + 1 = q → V i = V j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $L_V(1)$ has diagonal entries $V(1),\\ldots,V(q)$, entries one between cyclic neighbors, including the two corner entries, and all other entries zero.",
+      "id": "phase-one-floquet-matrix",
+      "lean_fragment": "let floquetMatrix (V : Fin q → ℂ) : Matrix (Fin q) (Fin q) ℂ :=\n      fun i j =>\n        if i = j then V i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Floquet isospectrality means equality of the Floquet spectra, with multiplicities, at every Bloch phase on the unit circle. In one dimension this is equivalent to $\\det(L_V(1)-\\lambda I)=\\det(L_0(1)-\\lambda I)$ as polynomials in $\\lambda$.",
+      "id": "all-phase-isospectrality",
+      "lean_fragment": "let floquetPolynomial (V : Fin q → ℂ) : Polynomial ℂ :=\n      ((floquetMatrix V).map (Polynomial.C (R := ℂ)) -\n        (Polynomial.X : Polynomial ℂ) • (1 : Matrix (Fin q) (Fin q) (Polynomial ℂ))).det\n    ∃ V : Fin q → ℂ,\n      (∃ i : Fin q, V i ≠ 0) ∧\n      (∀ i j : Fin q, i.val + j.val + 1 = q → V i = V j) ∧\n      floquetPolynomial V = floquetPolynomial (fun _ => 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-096d33df6113b852b9fd72913321388c060368dc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the complete one-dimensional conjecture on a finite periodic block. At period four the cubic and quadratic coefficients of the phase-one characteristic polynomial rule out every nonzero reflected block.",
+      "credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos, and Aaryan Sharma posed Conjecture Two in the first arXiv version. Their even-period attempt uses a starting potential attributed to Faust, Liu, Matos, Robinson, Plute, Tao, Tran, and Zhuang.",
+      "motivation": "The question asks which period lengths allow the free Floquet spectra to coexist with reflection symmetry and a nonzero complex potential.",
+      "statement": "For every integer $q>3$, there exists a nonzero complex-valued $q\\mathbb{Z}$-periodic potential $V$ satisfying $V(j)=V(q+1-j)$ for every $1\\le j\\le q$, such that $\\Delta+V$ and $\\Delta$ are Floquet isospectral.",
+      "title": "Reflection-Symmetric Periodic Potentials Floquet Isospectral to Zero"
+    },
+    "zh": {
+      "contribution": "冻结目标以有限周期块和相位为一的特征多项式表达完整的一维猜想。周期四时，三次项与二次项系数已足以排除所有非零回文势。",
+      "credit": "Matthew Faust、Leo Friedman、Gavin O’Malley、Rolando Ramos 和 Aaryan Sharma 在首版预印本提出猜想二。偶周期构造尝试以该文引自 Faust、Liu、Matos、Robinson、Plute、Tao、Tran 和 Zhuang 的周期势为起点。",
+      "motivation": "这道逆谱题询问每个大于三的周期是否都支持与自由算子具有相同弗洛凯谱的非零反射对称复势。",
+      "statement": "对每个整数 $q>3$，都存在非零的复值 $q\\mathbb{Z}$ 周期势 $V$，使得对每个 $1\\le j\\le q$ 都有 $V(j)=V(q+1-j)$，并且 $\\Delta+V$ 与 $\\Delta$ 弗洛凯等谱。",
+      "title": "与零势弗洛凯等谱的反射对称周期势"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132711-C957-SymmetricPeriodicPotentialsFloquetIsospectralToZero",
+  "review_scope": {
+    "boundary_cases": "四是第一个许可周期。奇数周期的中心格点反射到自身。周期性只要求按 q 重复，允许块本身有更小的正周期。",
+    "correspondence": {
+      "conclusion": "对每个许可周期存在满足这些条件的势，使带势算子与自由算子在单位圆上的每个布洛赫相位具有同一特征值多重集。",
+      "correspondence": "把一基位置减一得到 Fin q 的索引，按整数余数将块延拓。反射为零基索引和加一等于 q，等谱使用相位一的复特征多项式相等。",
+      "definitions": "论文第一至三页定义了整数格上的最近邻拉普拉斯、势的逐点乘法、周期代表块和每个单位圆相位的纤维谱。第二节第三页给出一维矩阵和式 (3)。",
+      "hypotheses": "原题指定整数周期大于三，势取复值，完整块内至少有一个非零值，且每个一基位置 j 与 q+1−j 处的势相等。",
+      "reviewer": "site-review-AlmzyEQ9F3XJdrghUGokSvmqhYiclGtQbHNL68Jg-Sw",
+      "scope": "目标覆盖所有 q>3，包括四、其余偶周期及所有奇周期。原题询问全称命题的真假，周期四的一个反例即可否证全句。",
+      "source_statement": "arXiv:2602.08304v1 第四节第九页猜想二原句为 “There exist nonzero qℤ-periodic potentials V of the form (v₁, v₂, …, v₂, v₁) for q > 3 such that Δ and Δ + V are Floquet isospectral.”"
+    },
+    "dependencies": "采用首版第一至三页的周期定义和一维 Floquet 矩阵，以及第三页式 (3) 的行列式。Lean 文本中借助 Mathlib 表示复数、有限矩阵和多项式。",
+    "domains": "周期取自然数且严格大于三，故等价于原文的许可整数。势块是 Fin q 上的复值函数，特征变量属于复系数多项式环。",
+    "nonvacuity": "反射与等谱条件同时允许零块，存在非零值的独立合取将其排除。四周期时两个高次系数迫使全部条目为零。",
+    "preparer": "site-publication-096d33df6113b852b9fd72913321388c060368dc",
+    "reviewer": "site-review-AlmzyEQ9F3XJdrghUGokSvmqhYiclGtQbHNL68Jg-Sw",
+    "source_sha256": "adf5c35a149bd2d79740bcfd98fae090ebf5febb0f37e83f249e8b012d8873e8",
+    "target_digest": "788f67dbc611c941d63c1323d2c363be52ef057e564d27c48b29843630cf045b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Faust",
+      "Leo Friedman",
+      "Gavin O’Malley",
+      "Rolando Ramos",
+      "Aaryan Sharma"
+    ],
+    "locator": "Section Four, Conjecture Two, page nine, in the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos, and Aaryan Sharma posed Conjecture Two. In their attempted even-period construction on page nine, they cite a potential of Faust, Liu, Matos, Robinson, Plute, Tao, Tran, and Zhuang and apply a cyclic shift. The displayed shifted potential has different values at the two middle sites paired by the required reflection.",
+    "revision": "096d33df6113b852b9fd72913321388c060368dc",
+    "sha256": "adf5c35a149bd2d79740bcfd98fae090ebf5febb0f37e83f249e8b012d8873e8"
+  },
+  "source_digest": "adf5c35a149bd2d79740bcfd98fae090ebf5febb0f37e83f249e8b012d8873e8",
+  "sources": {
+    "README.md": {
+      "sha256": "adf5c35a149bd2d79740bcfd98fae090ebf5febb0f37e83f249e8b012d8873e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 < q →\n    let floquetMatrix (V : Fin q → ℂ) : Matrix (Fin q) (Fin q) ℂ :=\n      fun i j =>\n        if i = j then V i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0\n    let floquetPolynomial (V : Fin q → ℂ) : Polynomial ℂ :=\n      ((floquetMatrix V).map (Polynomial.C (R := ℂ)) -\n        (Polynomial.X : Polynomial ℂ) • (1 : Matrix (Fin q) (Fin q) (Polynomial ℂ))).det\n    ∃ V : Fin q → ℂ,\n      (∃ i : Fin q, V i ≠ 0) ∧\n      (∀ i j : Fin q, i.val + j.val + 1 = q → V i = V j) ∧\n      floquetPolynomial V = floquetPolynomial (fun _ => 0)\n",
+    "state": "preparing",
+    "target_digest": "788f67dbc611c941d63c1323d2c363be52ef057e564d27c48b29843630cf045b"
+  },
+  "target_id": "proposition"
+}
